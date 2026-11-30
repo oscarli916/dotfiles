@@ -5,6 +5,18 @@
   "lsp": true,
   "mcp": {
     "servers": {
+      "gmail-personal": {
+        "type": "local",
+        "command": [
+          "{env:HOME}/.local/bin/mise",
+          "exec",
+          "node@26",
+          "--",
+          "node",
+          "{env:HOME}/.local/share/gmail-personal/server/dist/src/index.js"
+        ],
+        "disabled": false
+      },
       "dbhub": {
         "type": "local",
         "command": [
