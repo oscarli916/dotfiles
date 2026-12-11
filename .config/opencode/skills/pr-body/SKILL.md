@@ -16,8 +16,10 @@ Use this template for writing the PR body:
 
 ## Evidence
 
-- **Before:** <screenshot/output/failing test run>
-  **After:** <screenshot/output/passing test run>
+| Scenario | Before | After |
+| --- | --- | --- |
+| Revision | <baseline revision> | <changed revision> |
+| <scenario> | <before evidence> | <after evidence> |
 
 ## Merge Danger
 
@@ -181,11 +183,47 @@ When verification is incomplete, name the service or contract to check and the u
 
 ### Evidence
 
-Concrete evidence that the change works. Show a before and after.
+Compare the same scenario before and after the change. Check available capture and upload tools, then choose the first format that can show the result and be shared:
 
-Screenshots are S-tier - when the environment is set up for it and the change is visual.
+1. Short videos, including for static UI changes.
+2. Screenshots if video is unavailable or cannot show the result.
+3. Actual test results, API responses, or console output if media is unsuitable. Pseudocode is not evidence.
 
-Execution-based evidence is A-tier. Test results, console output. Show the exact test that now fails and passes, using pseudocode.
+Briefly explain any fallback. Add another format only if it proves a different result, and order evidence video, screenshots, then text.
+
+#### Capture
+
+1. Invoke the applicable verification skill. Confirm recording support before choosing video.
+2. Run both revisions with the same steps, test data, and viewport. Run the baseline in a separate checkout or worktree to preserve working changes. For bug fixes, capture the failure before and success after. If a revision cannot run, mark its evidence unavailable and give the reason.
+3. Store captures under `/tmp/opencode`. Inspect them and redact credentials, personal information, and sensitive financial data before sharing.
+
+#### Comparison table
+
+Use one row per scenario, with `Before` on the left and `After` on the right. Name both revisions and link their commits when available. Put screenshots and labeled video links in the cells. Videos are links, not inline players.
+
+Before upload, use local media paths. Keep only the rows needed:
+
+```markdown
+| Scenario | Before | After |
+| --- | --- | --- |
+| Revision | <baseline commit link> | <changed commit link> |
+| Sign-in recording | [Before recording](/tmp/opencode/before.mp4) | [After recording](/tmp/opencode/after.mp4) |
+| Validation message | ![Before validation](/tmp/opencode/before.png) | ![After validation](/tmp/opencode/after.png) |
+| `npm test -- sign-in` | `exit 1`, assertion failed | `exit 0`, 1 test passed |
+```
+
+For text, put the exact command in `Scenario` and observed output in each revision's cell. Include exit status or test counts. Mark checks not run and explain why. Use inline code, `<br>` for line breaks, and escaped pipes. Put long logs in a collapsible block below the table.
+
+#### Publish
+
+For draft-only requests, return the body without changing a PR. List media awaiting upload outside the proposed body.
+
+When authorized to publish:
+
+1. Check `gh pr create --help` or `gh pr edit --help` for `--attach` support. Upload each media path through that flag so the CLI replaces its body reference with a GitHub attachment URL. Use [GitHub's attachment instructions](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli) for syntax and access requirements. Upload only through the CLI, not a browser, another host, or a repository commit.
+2. If attachments are unsupported or access is denied, keep local captures and report the blocker. Use actual text evidence in the body instead of local paths or temporary signed links.
+3. Read back the body with `gh pr view --json body`. Check that each local reference became a GitHub attachment URL in the correct cell. After a partial failure, check the printed PR URL before retrying to avoid duplicates.
+4. Report whether you checked only the URLs or also image display and video playback. Browser tools may check rendering. State any checks you could not complete.
 
 ### Merge Danger
 
