@@ -22,7 +22,9 @@
   },
   "session": {
     "sidebar": "hide",
-    "scrollbar": false,
+    "scrollbar": true,
+    "grouping": "none",
+    "verbosity": "high",
     "thinking": "show"
   },
   "animations": true
